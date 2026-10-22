@@ -1,0 +1,23 @@
+# Save as .streamlit/config.toml next to app.py
+# FoodCoCentre palette: #243831 (dark green), #F5F3EC (cream), #6BA54E (green)
+# Needs Streamlit >= 1.50 (font URLs and greenColor were added in 1.50).
+
+[theme]
+base = "light"
+primaryColor = "#243831"              # primary buttons, focus rings, checkboxes, sliders
+backgroundColor = "#F5F3EC"           # page background
+secondaryBackgroundColor = "#FFFFFF"  # text inputs, select boxes, code blocks
+textColor = "#243831"
+linkColor = "#243831"
+borderColor = "#D9D4C5"               # form, bordered containers, dividers
+showWidgetBorder = true
+greenColor = "#6BA54E"                # st.success and other "green" elements
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+headingFontWeights = 600
+
+[theme.sidebar]
+backgroundColor = "#243831"           # matches the site header, so the white logo shows
+secondaryBackgroundColor = "#2F473F"  # sidebar inputs: a slightly lighter dark green
+textColor = "#F5F3EC"
+primaryColor = "#6BA54E"              # checkbox and slider in the brand green
+borderColor = "#4B6159"

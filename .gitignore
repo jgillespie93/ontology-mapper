@@ -1,0 +1,4 @@
+.streamlit/secrets.toml
+app_copy.py
+__pycache__
+DS_Store
