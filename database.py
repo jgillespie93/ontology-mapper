@@ -9,6 +9,14 @@ import streamlit as st
 # Used only when no Turso credentials are found, e.g. for local testing.
 LOCAL_DB_PATH = Path(__file__).parent / "ontology_mapper.db"
 
+# Columns added after the table was first created. init_db() adds any that an
+# existing table is missing, so existing data is kept and old rows get NULL.
+# To record another field later: add it here and to save_mapping().
+ADDED_COLUMNS = {
+    "platform": "INTEGER",  # 1-5, names in config.PLATFORMS
+    "institution": "TEXT",
+}
+
 
 def _turso_credentials():
     """Return (url, token) from .streamlit/secrets.toml, or (None, None)."""
@@ -56,11 +64,21 @@ def init_db():
             )
             """
         )
+
+        existing = {
+            row[1] for row in conn.execute("PRAGMA table_info(ontology_mappings)").fetchall()
+        }
+        for name, sql_type in ADDED_COLUMNS.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE ontology_mappings ADD COLUMN {name} {sql_type}")
+
         conn.commit()
 
 
 def save_mapping(
     researcher,
+    platform,
+    institution,
     research_group,
     searched_term,
     ontologies,
@@ -72,38 +90,28 @@ def save_mapping(
     status,
     notes,
 ):
+    row = {
+        "researcher": researcher,
+        "platform": platform,
+        "institution": institution,
+        "research_group": research_group,
+        "searched_term": searched_term,
+        "ontologies": json.dumps(ontologies),
+        "result_iris": json.dumps(result_iris),
+        "result_labels": json.dumps(result_labels),
+        "selected_iri": selected_iri,
+        "selected_label": selected_label,
+        "selected_ontology": selected_ontology,
+        "status": status,
+        "notes": notes,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    columns = ", ".join(row)
+    placeholders = ", ".join("?" for _ in row)
+
     with closing(get_connection()) as conn:
         conn.execute(
-            """
-            INSERT INTO ontology_mappings (
-                researcher,
-                research_group,
-                searched_term,
-                ontologies,
-                result_iris,
-                result_labels,
-                selected_iri,
-                selected_label,
-                selected_ontology,
-                status,
-                notes,
-                timestamp
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                researcher,
-                research_group,
-                searched_term,
-                json.dumps(ontologies),
-                json.dumps(result_iris),
-                json.dumps(result_labels),
-                selected_iri,
-                selected_label,
-                selected_ontology,
-                status,
-                notes,
-                datetime.now(timezone.utc).isoformat(),
-            ),
+            f"INSERT INTO ontology_mappings ({columns}) VALUES ({placeholders})",
+            tuple(row.values()),
         )
         conn.commit()

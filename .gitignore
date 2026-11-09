@@ -1,4 +1,8 @@
 .streamlit/secrets.toml
-app_copy.py
+app copy.py
 __pycache__
-DS_Store
+.DS_Store
+check_db.py
+.venv
+ontology_mapper.db
+

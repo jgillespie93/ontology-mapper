@@ -22,3 +22,13 @@ ONTOLOGY_GROUPS = {
         "description": "Anatomy, biological entities, phenotypes and experimental concepts.",
     },
 }
+
+PLATFORMS = {
+    1: "Sustainable Food",
+    2: "Food Safety and Integrity",
+    3: "Nutrition & Health",
+    4: "Data Modelling",
+    5: "Trust in Food Systems",
+}
+
+INSTITUTIONS = ["UCD", "UU", "QUB", "UCC", "UoG", "Sheffield", "Oxford", "St. Georges", "Other"]
