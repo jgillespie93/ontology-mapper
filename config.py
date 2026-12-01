@@ -6,7 +6,7 @@ ONTOLOGY_GROUPS = {
         "description": "Food products, food-related concepts, nutrition and measurements.",
     },
     "Crops": {
-        "ontologies": ["po", "foodon", "envo"],
+        "ontologies": ["po", "foodon", "envo", "argo"],
         "description": "Plants, crops, agricultural and environmental concepts.",
     },
     "Food Safety": {
@@ -32,3 +32,11 @@ PLATFORMS = {
 }
 
 INSTITUTIONS = ["UCD", "UU", "QUB", "UCC", "UoG", "Sheffield", "Oxford", "St. Georges", "Other"]
+
+PLATFORM_GROUPS = {
+    1: "Crops",
+    2: "Food Safety",
+    3: "Nutrition",
+    4: "Biological",
+    5: "Food",
+}

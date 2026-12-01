@@ -13,8 +13,16 @@ LOCAL_DB_PATH = Path(__file__).parent / "ontology_mapper.db"
 # existing table is missing, so existing data is kept and old rows get NULL.
 # To record another field later: add it here and to save_mapping().
 ADDED_COLUMNS = {
+    "email": "TEXT",  # stored lower-case so the same person always matches
     "platform": "INTEGER",  # 1-5, names in config.PLATFORMS
     "institution": "TEXT",
+    "selected_obo_id": "TEXT",  # short ID, e.g. CHEBI:22271
+    "selected_definition": "TEXT",  # definition as shown when the term was chosen
+    # Optional details from the pop-up after a term is selected.
+    "data_format": "TEXT",
+    "unit": "TEXT",
+    "capture_sheet_term": "TEXT",
+    "n_samples": "INTEGER"
 }
 
 
@@ -89,9 +97,18 @@ def save_mapping(
     selected_ontology,
     status,
     notes,
+    email=None,
+    selected_obo_id=None,
+    selected_definition=None,
+    data_format=None,
+    unit=None,
+    capture_sheet_term=None,
+    n_samples=None,
 ):
+    """Insert one mapping and return the row exactly as it was saved."""
     row = {
         "researcher": researcher,
+        "email": email,
         "platform": platform,
         "institution": institution,
         "research_group": research_group,
@@ -102,6 +119,12 @@ def save_mapping(
         "selected_iri": selected_iri,
         "selected_label": selected_label,
         "selected_ontology": selected_ontology,
+        "selected_obo_id": selected_obo_id,
+        "selected_definition": selected_definition,
+        "data_format": data_format,
+        "unit": unit,
+        "capture_sheet_term": capture_sheet_term,
+        "n_samples": n_samples,
         "status": status,
         "notes": notes,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -115,3 +138,5 @@ def save_mapping(
             tuple(row.values()),
         )
         conn.commit()
+
+    return row
